@@ -1,0 +1,18 @@
+@page "/marquepage"
+@using BlazorR508.Components.Composant
+@using BlazorR508.Models
+@rendermode InteractiveServer
+
+<div id="div-generic-content">
+    <GenericPage TItem="Marque"
+                 Title="Gestion des marques"
+                 Placeholder="Nom de la marque"
+                 GetName="m => m.NomMarque"
+                 SetName="(m, name) => m.NomMarque = name" />
+
+    <GenericPage TItem="TypeProduit"
+                 Title="Gestion des types de produits"
+                 Placeholder="Nom du type"
+                 GetName="m => m.NomTypeProduit"
+                 SetName="(m, name) => m.NomTypeProduit = name" />
+</div>

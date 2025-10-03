@@ -1,0 +1,200 @@
+@using BlazorR508.Models
+@using BlazorR508.ViewModels
+
+<link href="produit-detail.css" rel="stylesheet" />
+
+@if (VM.IsVisible)
+{
+    <div class="modal-overlay" @onclick="VM.CloseAsync">
+        <div class="modal-container" @onclick:stopPropagation="true">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h2>@(VM.IsEditMode ? "Modifier le produit" : VM.ProduitDetail.NomProduit)</h2>
+                    <button class="close-btn" @onclick="VM.CloseAsync">✖</button>
+                </div>
+
+                <div style="display: flex; justify-content: space-evenly;">
+                    <div>
+                        <div class="image-section">
+                            @if (VM.IsEditMode)
+                            {
+                                <div class="form-group">
+                                    <label>Image du produit</label>
+                                    <InputFile OnChange="VM.OnFileSelected" />
+                                </div>
+                            }
+                            @if (!string.IsNullOrEmpty(VM.EditedProduct.UriPhoto))
+                            {
+                                <img src="@VM.EditedProduct.UriPhoto" alt="@VM.EditedProduct.NomProduit" class="modal-image"/>
+                            }
+                        </div>
+
+                        <div class="modal-body">
+                            @if (VM.IsEditMode)
+                            {
+                                <div class="form-group">
+                                    <label>Nom du produit</label>
+                                    <input type="text" @bind="VM.EditedProduct.NomProduit" class="edit-input"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea @bind="VM.EditedProduct.Description" class="edit-textarea"></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Stock réel</label>
+                                    <input type="number" @bind="VM.EditedProduct.StockReel" class="edit-input"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Stock minimum</label>
+                                    <input type="number" @bind="VM.EditedProduct.StockMin" class="edit-input"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Stock maximum</label>
+                                    <input type="number" @bind="VM.EditedProduct.StockMax" class="edit-input"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Marque</label>
+                                    <select @bind="VM.EditedProduct.NomMarque" class="edit-select">
+                                        <option value="">-- Sélectionnez une marque --</option>
+                                        @foreach (var m in VM.Marques)
+                                        {
+                                            <option value="@m.NomMarque">@m.NomMarque</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Type produit</label>
+                                    <select @bind="VM.EditedProduct.NomTypeProduit" class="edit-select">
+                                        <option value="">-- Sélectionnez un type de produit --</option>
+                                        @foreach (var t in VM.TypeProduits)
+                                        {
+                                            <option value="@t.NomTypeProduit">@t.NomTypeProduit</option>
+                                        }
+                                    </select>
+                                </div>
+                            }
+                            else
+                            {
+                                <p><strong>Nom :</strong> @VM.ProduitDetail.NomProduit</p>
+                                <p><strong>Description :</strong> @VM.ProduitDetail.Description</p>
+                                <p><strong>Nom du fichier :</strong> @VM.ProduitDetail.NomPhoto</p>
+                                <p><strong>Chemin de l'image :</strong> @VM.ProduitDetail.UriPhoto</p>
+                                <p><strong>Stock réel :</strong> @VM.ProduitDetail.StockReel</p>
+                                <p><strong>Stock minimum :</strong> @VM.ProduitDetail.StockMin</p>
+                                <p><strong>Stock maximum :</strong> @VM.ProduitDetail.StockMax</p>
+                                <p><strong>Marque :</strong> @VM.ProduitDetail.NomMarque</p>
+                                <p><strong>Type :</strong> @VM.ProduitDetail.NomTypeProduit</p>
+                            }
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(VM.Message))
+                        {
+                            <div class="message-container">
+                                <p class="@(VM.Message.Contains("succès") ? "success-message" : "error-message")">@VM.Message</p>
+                            </div>
+                        }
+
+                        <div class="modal-footer">
+                            @if (VM.IsEditMode)
+                            {
+                                <button class="btn-cancel" @onclick="VM.CancelEdit">❌ Annuler</button>
+                                <button class="btn-save" @onclick="VM.SaveProductAsync">💾 Sauvegarder</button>
+                            }
+                            else
+                            {
+                                <button class="btn-edit" @onclick="VM.StartEdit">✏️ Modifier</button>
+                                <button class="btn-delete" @onclick="() => VM.DeleteProductAsync(VM.ProduitDetail.IdProduit)">🗑️ Supprimer</button>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Produits similaires -->
+                    <div class="sidebar-products">
+                        <div class="sidebar-header">
+                            <h3>Produits du même type</h3>
+                        </div>
+                        <div class="sidebar-list">
+                            @foreach (var produit in VM.ProduitsSimilairesType)
+                            {
+                                @if (produit.IdProduit != VM.ProduitDetail.IdProduit)
+                                {
+                                    <div class="product-card-similaire @(produit.StockReel == 0 ? "sold-out" : "")" 
+                                         @onclick="() => VM.ShowProduitSimilaire(produit)">
+                                        <div class="product-image-similaire">
+                                            <img src="@produit.UriPhoto" alt="@produit.NomProduit" />
+                                            @if (produit.StockReel == 0)
+                                            {
+                                                <span class="sold-out-badge">Sold Out</span>
+                                            }
+                                        </div>
+                                        <div class="product-info-similaire">
+                                            <h4 class="product-name-similaire">@produit.NomProduit</h4>
+                                            <div class="product-stock-similaire">
+                                                <span class="stock-label-similaire">Stock:</span>
+                                                <span class="stock-value-similaire">@produit.StockReel</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+
+                        <div class="sidebar-header">
+                            <h3>Produits de la même marque</h3>
+                        </div>
+                        <div class="sidebar-list">
+                            @foreach (var produit in VM.ProduitsSimilairesMarque)
+                            {
+                                @if (produit.IdProduit != VM.ProduitDetail.IdProduit)
+                                {
+                                    <div class="product-card-similaire @(produit.StockReel == 0 ? "sold-out" : "")" 
+                                         @onclick="() => VM.ShowProduitSimilaire(produit)">
+                                        <div class="product-image-similaire">
+                                            <img src="@produit.UriPhoto" alt="@produit.NomProduit" />
+                                            @if (produit.StockReel == 0)
+                                            {
+                                                <span class="sold-out-badge">Sold Out</span>
+                                            }
+                                        </div>
+                                        <div class="product-info-similaire">
+                                            <h4 class="product-name-similaire">@produit.NomProduit</h4>
+                                            <div class="product-stock-similaire">
+                                                <span class="stock-label-similaire">Stock:</span>
+                                                <span class="stock-value-similaire">@produit.StockReel</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Inject] private ProduitDetailViewModel InjectedVM { get; set; } = null!;
+    public ProduitDetailViewModel VM => InjectedVM;
+    
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnProductUpdated { get; set; }
+
+    protected override Task OnParametersSetAsync()
+    {
+        return Task.CompletedTask;
+    }
+
+    private async Task CloseAsync()
+    {
+        await VM.CloseAsync();
+        await OnClose.InvokeAsync();
+    }
+}

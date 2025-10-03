@@ -1,0 +1,223 @@
+/* Conteneur principal */
+#div-option {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+/* Dropdowns */
+.dropdown {
+    margin-top: 10px;
+    position: relative;
+    width: 260px;
+    font-family: 'Inter', sans-serif;
+}
+
+.dropdown-btn {
+    width: 100%;
+    padding: 12px 16px;
+    background: linear-gradient(to right, #faf5ff, #f3e8ff);
+    border: 2px solid #a78bfa;
+    border-radius: 14px;
+    color: #4c1d95;
+    font-weight: 500;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.dropdown-btn:hover {
+    border-color: #8b5cf6;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.25);
+}
+
+.dropdown-btn:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.35);
+}
+
+.arrow {
+    font-size: 14px;
+    transition: transform 0.2s ease;
+}
+
+.dropdown-list {
+    position: absolute;
+    top: 105%;
+    left: 0;
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.dropdown-list li {
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    color: #4c1d95;
+}
+
+.dropdown-list li:hover {
+    background: linear-gradient(90deg, #a78bfa, #8b5cf6);
+    color: white;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+/* Champ de recherche */
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    margin: 20px 0;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 40px 12px 16px;
+    border-radius: 14px;
+    border: 2px solid #a78bfa;
+    background: #faf5ff;
+    font-size: 15px;
+    color: #4c1d95;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.search-input::placeholder {
+    color: #9f7aea;
+    opacity: 0.7;
+}
+
+.search-input:focus {
+    border-color: #8b5cf6;
+    background: #f3e8ff;
+    box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.3);
+}
+
+.search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #7c3aed;
+    pointer-events: none;
+}
+
+/* Bouton ajouter un produit */
+.add-product-container {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+.add-btn {
+    height: 5vh;
+    background: linear-gradient(135deg, #7f5af0, #6246ea);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 12px rgba(127, 90, 240, 0.3);
+}
+
+.add-btn:hover {
+    background: linear-gradient(135deg, #6246ea, #4a34c9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(127, 90, 240, 0.4);
+}
+
+.add-btn:active {
+    transform: scale(0.97);
+}
+
+/* Grille de produits */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 12px;
+}
+
+.product-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.product-info p {
+    margin: 4px 0;
+    color: #555;
+}
+
+.solde-out {
+    position: relative;
+    border: 2px solid red;
+    padding: 10px;
+    background-color: #fff;
+}
+
+.solde-out::after {
+    content: "Solde out";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: red;
+    color: white;
+    padding: 2px 6px;
+    font-size: 0.8em;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dropdown { width: 100%; margin-bottom: 10px; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .add-product-container { justify-content: center; }
+}

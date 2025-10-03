@@ -1,0 +1,96 @@
+.page-container {
+    width: 40%;
+    max-width: 800px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    margin: 20px auto;
+}
+
+.form-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.input-field {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+.styled-table th {
+    background: #f7f7f7;
+    font-weight: bold;
+}
+
+.btn {
+    width: 100%;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.btn-add {
+    background: #6a5acd;
+    color: #fff;
+}
+
+.btn-add:hover {
+    background: #5746c5;
+}
+
+.btn-edit {
+    background: #f0ad4e;
+    color: #fff;
+}
+
+.btn-edit:hover {
+    background: #ec971f;
+}
+
+.btn-update {
+    background: #5cb85c;
+    color: #fff;
+}
+
+.btn-update:hover {
+    background: #4cae4c;
+}
+
+.btn-delete {
+    background: #d9534f;
+    color: #fff;
+}
+
+.btn-delete:hover {
+    background: #c9302c;
+}
+
+.btn-cancel {
+    background: #777;
+    color: #fff;
+}
+
+.btn-cancel:hover {
+    background: #555;
+}

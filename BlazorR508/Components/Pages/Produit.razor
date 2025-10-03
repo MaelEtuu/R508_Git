@@ -1,0 +1,112 @@
+﻿@page "/product"
+@using BlazorR508.Components.Composant
+@using BlazorR508.ViewModels
+@inject ProduitViewModel VM
+@rendermode InteractiveServer
+
+<link href="produit.css" rel="stylesheet" />
+
+<h1>Produits</h1>
+
+<div id="div-option">
+    <div>
+        <!-- Sélecteur de marque -->
+        @if (VM.Marques != null && VM.Marques.Any())
+        {
+            <div class="dropdown">
+                <button class="dropdown-btn" @onclick="VM.ToggleMarqueDropdown">
+                    @(VM.SelectedMarqueName ?? "Toutes les marques")
+                    <span class="arrow"></span>
+                </button>
+
+                @if (VM.IsMarqueDropdownOpen)
+                {
+                    <ul class="dropdown-list">
+                        <li @onclick="() => VM.SelectMarque(null)">Toutes les marques</li>
+                        @foreach (var m in VM.Marques)
+                        {
+                            <li @onclick="() => VM.SelectMarque(m.NomMarque)">@m.NomMarque</li>
+                        }
+                    </ul>
+                }
+            </div>
+        }
+
+        <!-- Sélecteur de type produit -->
+        @if (VM.TypeProduits != null && VM.TypeProduits.Any())
+        {
+            <div class="dropdown">
+                <button class="dropdown-btn" @onclick="VM.ToggleTypeDropdown">
+                    @(VM.SelectedTypeName ?? "Tous les types")
+                    <span class="arrow"></span>
+                </button>
+
+                @if (VM.IsTypeDropdownOpen)
+                {
+                    <ul class="dropdown-list">
+                        <li @onclick="() => VM.SelectType(null)">Tous les types</li>
+                        @foreach (var t in VM.TypeProduits)
+                        {
+                            <li @onclick="() => VM.SelectType(t.NomTypeProduit)">@t.NomTypeProduit</li>
+                        }
+                    </ul>
+                }
+            </div>
+        }
+
+        <!-- Champ de recherche -->
+        <div class="search-container">
+            <input type="text" placeholder="Rechercher un produit..."
+                   @bind="VM.SearchQuery" @bind:event="oninput" class="search-input" />
+            <span class="search-icon">🔍</span>
+        </div>
+    </div>
+
+    <div class="add-product-container">
+        <button class="add-btn" @onclick="VM.ToggleAddProduct">
+            @(VM.ShowAddProduct ? "Fermer le formulaire" : "➕ Ajouter un produit")
+        </button>
+
+        @if (VM.ShowAddProduct)
+        {
+            <AddProduct OnProductAdded="VM.ReloadProducts"/>
+        }
+    </div>
+</div>
+
+@if (VM.FilteredProducts == null)
+{
+    <p><em>Chargement des produits...</em></p>
+}
+else if (!VM.FilteredProducts.Any())
+{
+    <p><em>Aucun produit disponible.</em></p>
+}
+else
+{
+    <div class="product-grid">
+        @foreach (var p in VM.FilteredProducts)
+        {
+            <div class="product-card @(p.StockReel <= 0 ? "solde-out" : "")" @onclick="() => VM.ShowDetails(p)">
+                <img src="@p.UriPhoto" alt="@p.NomProduit" class="product-image" />
+                <div class="product-info">
+                    <h3>@p.NomProduit</h3>
+                    <p>@p.Description</p>
+                    <p><strong>Marque :</strong> @p.NomMarque</p>
+                    <p><strong>Type :</strong> @p.NomTypeProduit</p>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<ProduitDetailComponent @ref="VM.ProductDetailModal"
+                        OnClose="VM.ReloadProducts"
+                        OnProductUpdated="VM.ReloadProducts"/>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await VM.InitializeAsync(StateHasChanged);
+    }
+}

@@ -1,0 +1,118 @@
+@page "/add-product"
+@using BlazorR508.Models
+@using BlazorR508.ViewModels
+@inject AddProduitViewModel VM
+
+<link href="add-product.css" rel="stylesheet" />
+
+<div class="form-container">
+    <h3>Ajouter un produit</h3>
+
+    <!-- Nom -->
+    <div class="form-group">
+        <label>Nom du produit</label>
+        <input type="text" @bind="VM.NewProduct.NomProduit" @oninput="e => VM.UpdateState()" placeholder="Nom du produit"/>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+        <label>Description</label>
+        <textarea @bind="VM.NewProduct.Description" @oninput="e => VM.UpdateState()" placeholder="Description du produit"></textarea>
+    </div>
+
+    <!-- Stocks -->
+    <div class="form-group">
+        <label>Stock min</label>
+        <input type="number" @bind="VM.NewProduct.StockMin" @oninput="e => VM.UpdateState()" placeholder="Stock min" min="0"/>
+    </div>
+    <div class="form-group">
+        <label>Stock réel</label>
+        <input type="number" @bind="VM.NewProduct.StockReel" @oninput="e => VM.UpdateState()" placeholder="Stock réel" min="0"/>
+    </div>
+    <div class="form-group">
+        <label>Stock max</label>
+        <input type="number" @bind="VM.NewProduct.StockMax" @oninput="e => VM.UpdateState()" placeholder="Stock max" min="0"/>
+    </div>
+
+    <!-- Image -->
+    <div class="form-group">
+        <label>Image du produit</label>
+        <div class="file-upload-wrapper">
+            <InputFile OnChange="VM.OnFileSelected" class="file-input" />
+        </div>
+        @if (!string.IsNullOrEmpty(VM.NewProduct.UriPhoto))
+        {
+            <img src="@VM.NewProduct.UriPhoto" alt="Aperçu" class="image-preview" />
+        }
+    </div>
+
+    <!-- Marque -->
+    <div class="form-group">
+        <label>Marque</label>
+        <div style="display: flex; gap: 10px; align-items: end;">
+            <div style="flex: 1;">
+                <select @onchange="VM.OnMarqueChanged" value="@VM.SelectedMarqueName">
+                    <option value="">-- Sélectionnez une marque --</option>
+                    @foreach (var m in VM.Marques)
+                    {
+                        <option value="@m.NomMarque">@m.NomMarque</option>
+                    }
+                </select>
+            </div>
+            <button type="button" class="btn btn-secondary" @onclick="VM.ShowCreateMarque">➕ Nouvelle marque</button>
+        </div>
+
+        @if (VM.ShowCreateMarqueForm)
+        {
+            <div class="create-inline">
+                <div style="display: flex; gap: 10px; align-items: end;">
+                    <div style="flex: 1;">
+                        <label>Nom de la nouvelle marque</label>
+                        <input type="text" @bind="VM.NewMarqueName" placeholder="Nom de la marque"/>
+                    </div>
+                    <button type="button" class="btn btn-success" @onclick="VM.CreateMarqueAsync">💾 Créer</button>
+                    <button type="button" class="btn btn-cancel" @onclick="VM.CancelCreateMarque">❌ Annuler</button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Type Produit -->
+    <div class="form-group">
+        <label>Type produit</label>
+        <div style="display: flex; gap: 10px; align-items: end;">
+            <div style="flex: 1;">
+                <select @onchange="VM.OnTypeProduitChanged" value="@VM.SelectedTypeProduitName">
+                    <option value="">-- Sélectionnez un type de produit --</option>
+                    @foreach (var t in VM.TypeProduits)
+                    {
+                        <option value="@t.NomTypeProduit">@t.NomTypeProduit</option>
+                    }
+                </select>
+            </div>
+            <button type="button" class="btn btn-secondary" @onclick="VM.ShowCreateTypeProduit">➕ Nouveau type</button>
+        </div>
+
+        @if (VM.ShowCreateTypeProduitForm)
+        {
+            <div class="create-inline">
+                <div style="display: flex; gap: 10px; align-items: end;">
+                    <div style="flex: 1;">
+                        <label>Nom du nouveau type de produit</label>
+                        <input type="text" @bind="VM.NewTypeProduitName" placeholder="Nom du type de produit"/>
+                    </div>
+                    <button type="button" class="btn btn-success" @onclick="VM.CreateTypeProduitAsync">💾 Créer</button>
+                    <button type="button" class="btn btn-cancel" @onclick="VM.CancelCreateTypeProduit">❌ Annuler</button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Submit -->
+    <button class="btn-submit" @onclick="VM.AddProductAsync">Ajouter le produit</button>
+
+    @if (!string.IsNullOrEmpty(VM.Message))
+    {
+        <p class="message">@VM.Message</p>
+    }
+</div>

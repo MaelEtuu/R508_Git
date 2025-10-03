@@ -1,0 +1,73 @@
+@typeparam TItem where TItem : class, BlazorR508.Models.IModels, new()
+@using BlazorR508.ViewModels
+@inject GenericPageViewModel<TItem> VM
+
+<link href="generic-page.css" rel="stylesheet" />
+
+<div class="page-container">
+    <h2>@Title</h2>
+
+    <!-- Formulaire ajout/modif -->
+    <div class="form-container">
+        <input type="text" @bind="VM.CurrentName" placeholder="@Placeholder" class="input-field" />
+
+        @if (VM.IsEditing)
+        {
+            <button class="btn btn-update" @onclick="VM.UpdateItemAsync">💾 Mettre à jour</button>
+            <button class="btn btn-cancel" @onclick="VM.CancelEdit">❌ Annuler</button>
+        }
+        else
+        {
+            <button class="btn btn-add" @onclick="VM.AddItemAsync">➕ Ajouter</button>
+        }
+    </div>
+
+    <hr />
+
+    <!-- Liste -->
+    @if (VM.Items == null)
+    {
+        <p><em>Chargement...</em></p>
+    }
+    else if (!VM.Items.Any())
+    {
+        <p><em>Aucun élément trouvé.</em></p>
+    }
+    else
+    {
+        <table class="styled-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var i in VM.Items)
+            {
+                <tr>
+                    <td>@i.GetId()</td>
+                    <td>@GetName(i)</td>
+                    <td>
+                        <button class="btn btn-edit" @onclick="() => VM.EditItem(i, GetName, SetName)">✏️ Modifier</button>
+                        <button class="btn btn-delete" @onclick="() => VM.DeleteItemAsync(i.GetId())">🗑 Supprimer</button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Gestion";
+    [Parameter] public string Placeholder { get; set; } = "Nom";
+    [Parameter] public Func<TItem, string> GetName { get; set; }
+    [Parameter] public Action<TItem, string> SetName { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await VM.InitializeAsync(GetName, SetName);
+    }
+}
